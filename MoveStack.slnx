@@ -1,0 +1,20 @@
+<Solution>
+  <Folder Name="/apps/" />
+  <Folder Name="/apps/api/">
+    <Project Path="apps/api/MoveStack.Api/MoveStack.Api.csproj" />
+    <Project Path="apps/api/MoveStack.Application/MoveStack.Application.csproj" />
+    <Project Path="apps/api/MoveStack.Domain/MoveStack.Domain.csproj" />
+    <Project Path="apps/api/MoveStack.Infrastructure/MoveStack.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/api-integration/">
+    <Project Path="tests/api-integration/MoveStack.Api.IntegrationTests/MoveStack.Api.IntegrationTests.csproj" />
+  </Folder>
+  <Folder Name="/tests/api-unit/">
+    <Project Path="tests/api-unit/MoveStack.Application.Tests/MoveStack.Application.Tests.csproj" />
+    <Project Path="tests/api-unit/MoveStack.Domain.Tests/MoveStack.Domain.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/MoveStack.Bench/MoveStack.Bench.csproj" />
+  </Folder>
+</Solution>

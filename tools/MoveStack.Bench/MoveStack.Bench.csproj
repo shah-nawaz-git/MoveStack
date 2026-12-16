@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <RootNamespace>MoveStack.Bench</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\apps\api\MoveStack.Application\MoveStack.Application.csproj" />
+    <ProjectReference Include="..\..\apps\api\MoveStack.Domain\MoveStack.Domain.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\examples\*.json" Link="examples\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  api:
+    name: API build, format, unit, integration
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+          cache: true
+          cache-dependency-path: '**/*.csproj'
+      - run: dotnet restore
+      - run: dotnet build -c Release --no-restore
+      - run: dotnet format --verify-no-changes --no-restore
+      - run: dotnet test tests/api-unit/MoveStack.Domain.Tests/MoveStack.Domain.Tests.csproj --no-build -c Release --settings tests/coverlet.runsettings --collect:"XPlat Code Coverage"
+      - run: dotnet test tests/api-unit/MoveStack.Application.Tests/MoveStack.Application.Tests.csproj --no-build -c Release
+      # Testcontainers starts postgres:18.6-alpine through the runner's Docker daemon.
+      - run: dotnet test tests/api-integration/MoveStack.Api.IntegrationTests/MoveStack.Api.IntegrationTests.csproj --no-build -c Release --settings tests/coverlet.application.runsettings --collect:"XPlat Code Coverage"
+      - run: dotnet list package --vulnerable --include-transitive
+      - name: OpenAPI document is deterministic and committed
+        run: git diff --exit-code -- apps/api/MoveStack.Api/openapi/v1.json
+
+  web:
+    name: Web lint, types, tests, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24.19.0
+          cache: npm
+      - run: npm ci
+      - run: npm run lint:web
+      - run: npm run format:check:web
+      - run: npm run typecheck:web
+      - run: npm run coverage:web
+      - run: npm run build:web
+      - run: npm audit --audit-level=high
+      - name: Generated API types match the OpenAPI document
+        run: npm run api:types && git diff --exit-code -- apps/web/src/api/schema.d.ts
+
+  e2e:
+    name: Compose stack + Playwright + axe
+    runs-on: ubuntu-latest
+    needs: [api, web]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24.19.0
+          cache: npm
+      - run: cp .env.example .env
+      - run: docker compose config
+      - run: docker compose build
+      - run: docker compose up -d --wait --wait-timeout 180
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+        env:
+          E2E_BASE_URL: http://localhost:8080
+      - name: Collect container logs
+        if: always()
+        run: docker compose logs --no-color > compose-logs.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-artifacts
+          path: |
+            tests/e2e/playwright-report
+            tests/e2e/test-results
+            compose-logs.txt
+      - if: always()
+        run: docker compose down -v
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24.19.0
+      - run: node scripts/secret-scan.mjs

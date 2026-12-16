@@ -1,0 +1,118 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-6);
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--color-surface-1) 92%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav a {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  text-decoration: none;
+  padding: var(--space-2) 0;
+}
+
+.nav a:hover,
+.nav a.active {
+  color: var(--color-text);
+}
+
+.nav a.active {
+  box-shadow: inset 0 -2px 0 var(--color-accent);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--space-4) !important;
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: var(--color-on-accent) !important;
+}
+
+.cta:hover {
+  background: var(--color-accent-strong);
+}
+
+.session {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 16rem;
+}
+
+.sessionText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sessionDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-warning);
+}
+
+.sessionDot[data-kind='user'] {
+  background: var(--color-success);
+}
+
+.offline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-warning-soft);
+  border-bottom: 1px solid var(--color-warning);
+  font-size: var(--font-size-sm);
+}
+
+.main {
+  min-height: 60dvh;
+}
+
+@media (max-width: 720px) {
+  .header {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .sessionText {
+    display: none;
+  }
+
+  .brand span {
+    display: none;
+  }
+}

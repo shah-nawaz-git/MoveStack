@@ -1,0 +1,19 @@
+# Build context is the repository root (see compose.yaml). Keep host build output, dependencies,
+# secrets and reports out of the images.
+**/bin
+**/obj
+**/node_modules
+**/dist
+**/coverage
+**/TestResults
+**/playwright-report
+**/test-results
+**/.vite
+.env
+.env.*
+!.env.example
+.git
+.github
+docs/screenshots
+tests/e2e/playwright-report
+tests/e2e/test-results

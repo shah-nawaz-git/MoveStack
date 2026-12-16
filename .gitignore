@@ -1,0 +1,15 @@
+**/bin/
+**/obj/
+**/node_modules/
+.env
+coverage/
+**/coverage/
+playwright-report/
+test-results/
+TestResults/
+**/TestResults/
+dist/
+**/dist/
+.vs/
+*.user
+*.suo

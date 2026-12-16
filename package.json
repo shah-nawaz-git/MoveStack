@@ -1,0 +1,35 @@
+{
+  "name": "movestack",
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "tests/e2e"
+  ],
+  "scripts": {
+    "install:all": "npm ci && dotnet restore",
+    "build:api": "dotnet build -c Release",
+    "format:check:api": "dotnet format --verify-no-changes",
+    "lint:web": "npm run lint --workspace @movestack/web",
+    "format:check:web": "npm run format:check --workspace @movestack/web",
+    "typecheck:web": "npm run typecheck --workspace @movestack/web",
+    "test:unit:api": "dotnet test tests/api-unit/MoveStack.Domain.Tests/MoveStack.Domain.Tests.csproj --no-restore && dotnet test tests/api-unit/MoveStack.Application.Tests/MoveStack.Application.Tests.csproj --no-restore",
+    "test:integration:api": "dotnet test tests/api-integration/MoveStack.Api.IntegrationTests/MoveStack.Api.IntegrationTests.csproj --no-restore",
+    "test:web": "npm run test --workspace @movestack/web",
+    "coverage:api": "dotnet test tests/api-unit/MoveStack.Domain.Tests/MoveStack.Domain.Tests.csproj --settings tests/coverlet.runsettings --collect:\"XPlat Code Coverage\" && dotnet test tests/api-integration/MoveStack.Api.IntegrationTests/MoveStack.Api.IntegrationTests.csproj --settings tests/coverlet.application.runsettings --collect:\"XPlat Code Coverage\"",
+    "coverage:web": "npm run coverage --workspace @movestack/web",
+    "build:web": "npm run build --workspace @movestack/web",
+    "compose:config": "docker compose config",
+    "compose:build": "docker compose build",
+    "compose:up": "docker compose up -d --wait",
+    "compose:down": "docker compose down",
+    "compose:clean": "docker compose down -v --remove-orphans",
+    "test:e2e": "npm run test --workspace @movestack/e2e",
+    "audit:api": "dotnet list package --vulnerable --include-transitive",
+    "bench:api": "dotnet run --project tools/MoveStack.Bench -c Release -- --write docs/benchmarks.md",
+    "audit:web": "npm audit --audit-level=high",
+    "scan:secrets": "node scripts/secret-scan.mjs",
+    "openapi:generate": "dotnet build apps/api/MoveStack.Api/MoveStack.Api.csproj",
+    "api:types": "npm run api:types --workspace @movestack/web",
+    "check": "npm run format:check:api && npm run build:api && npm run test:unit:api && npm run lint:web && npm run format:check:web && npm run typecheck:web && npm run test:web && npm run build:web && npm run scan:secrets"
+  }
+}

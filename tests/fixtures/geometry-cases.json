@@ -1,0 +1,228 @@
+[
+  {
+    "name": "empty layout",
+    "space": { "widthMm": 1000, "heightMm": 1000, "depthMm": 1000, "doorWidthMm": 1000, "doorHeightMm": 1000 },
+    "items": [], "placements": [], "expectedIssueCodes": [], "expectedOrder": []
+  },
+  {
+    "name": "single floor item",
+    "space": { "widthMm": 1000, "heightMm": 1000, "depthMm": 1000, "doorWidthMm": 1000, "doorHeightMm": 1000 },
+    "items": [{ "id": "a", "label": "Box", "widthMm": 100, "heightMm": 100, "depthMm": 100 }],
+    "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 0, "rotation": 0 }], "expectedIssueCodes": [], "expectedOrder": ["a"]
+  },
+  {
+    "name": "x face contact",
+    "space": { "widthMm": 1000, "heightMm": 1000, "depthMm": 1000, "doorWidthMm": 1000, "doorHeightMm": 1000 },
+    "items": [{ "id": "a", "widthMm": 100, "heightMm": 100, "depthMm": 100 }, { "id": "b", "widthMm": 100, "heightMm": 100, "depthMm": 100 }],
+    "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 0, "rotation": 0 }, { "instanceId": "b", "x": 100, "y": 0, "z": 0, "rotation": 0 }], "expectedIssueCodes": []
+  },
+  {
+    "name": "y face contact",
+    "space": { "widthMm": 1000, "heightMm": 1000, "depthMm": 1000, "doorWidthMm": 1000, "doorHeightMm": 1000 },
+    "items": [{ "id": "a", "widthMm": 100, "heightMm": 100, "depthMm": 100 }, { "id": "b", "widthMm": 100, "heightMm": 100, "depthMm": 100 }],
+    "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 0, "rotation": 0 }, { "instanceId": "b", "x": 0, "y": 100, "z": 0, "rotation": 0 }], "expectedIssueCodes": []
+  },
+  {
+    "name": "z face contact",
+    "space": { "widthMm": 1000, "heightMm": 1000, "depthMm": 1000, "doorWidthMm": 1000, "doorHeightMm": 1000 },
+    "items": [{ "id": "a", "widthMm": 100, "heightMm": 100, "depthMm": 100 }, { "id": "b", "widthMm": 100, "heightMm": 100, "depthMm": 100 }],
+    "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 0, "rotation": 0 }, { "instanceId": "b", "x": 0, "y": 0, "z": 100, "rotation": 0 }], "expectedIssueCodes": []
+  },
+  {
+    "name": "x one millimetre overlap",
+    "space": { "widthMm": 1000, "heightMm": 1000, "depthMm": 1000, "doorWidthMm": 1000, "doorHeightMm": 1000 },
+    "items": [{ "id": "a", "widthMm": 100, "heightMm": 100, "depthMm": 100 }, { "id": "b", "widthMm": 100, "heightMm": 100, "depthMm": 100 }],
+    "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 0, "rotation": 0 }, { "instanceId": "b", "x": 99, "y": 0, "z": 0, "rotation": 0 }], "expectedIssueCodes": ["Overlap"]
+  },
+  {
+    "name": "y one millimetre overlap",
+    "space": { "widthMm": 1000, "heightMm": 1000, "depthMm": 1000, "doorWidthMm": 1000, "doorHeightMm": 1000 },
+    "items": [{ "id": "a", "widthMm": 100, "heightMm": 100, "depthMm": 100 }, { "id": "b", "widthMm": 100, "heightMm": 100, "depthMm": 100 }],
+    "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 0, "rotation": 0 }, { "instanceId": "b", "x": 0, "y": 99, "z": 0, "rotation": 0 }], "expectedIssueCodes": ["Overlap", "Unsupported"]
+  },
+  {
+    "name": "z one millimetre overlap",
+    "space": { "widthMm": 1000, "heightMm": 1000, "depthMm": 1000, "doorWidthMm": 1000, "doorHeightMm": 1000 },
+    "items": [{ "id": "a", "widthMm": 100, "heightMm": 100, "depthMm": 100 }, { "id": "b", "widthMm": 100, "heightMm": 100, "depthMm": 100 }],
+    "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 0, "rotation": 0 }, { "instanceId": "b", "x": 0, "y": 0, "z": 99, "rotation": 0 }], "expectedIssueCodes": ["Overlap"]
+  },
+  {
+    "name": "exactly fills interior",
+    "space": { "widthMm": 100, "heightMm": 200, "depthMm": 300, "doorWidthMm": 100, "doorHeightMm": 200 },
+    "items": [{ "id": "a", "widthMm": 100, "heightMm": 200, "depthMm": 300 }],
+    "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 0, "rotation": 0 }], "expectedIssueCodes": []
+  },
+  {
+    "name": "left bound exceeded",
+    "space": { "widthMm": 100, "heightMm": 100, "depthMm": 100, "doorWidthMm": 100, "doorHeightMm": 100 },
+    "items": [{ "id": "a", "widthMm": 100, "heightMm": 100, "depthMm": 100 }],
+    "placements": [{ "instanceId": "a", "x": -1, "y": 0, "z": 0, "rotation": 0 }], "expectedIssueCodes": ["OutsideInterior"]
+  },
+  {
+    "name": "floor bound exceeded",
+    "space": { "widthMm": 100, "heightMm": 100, "depthMm": 100, "doorWidthMm": 100, "doorHeightMm": 100 },
+    "items": [{ "id": "a", "widthMm": 100, "heightMm": 100, "depthMm": 100 }],
+    "placements": [{ "instanceId": "a", "x": 0, "y": -1, "z": 0, "rotation": 0 }], "expectedIssueCodes": ["OutsideInterior"]
+  },
+  {
+    "name": "back bound exceeded",
+    "space": { "widthMm": 100, "heightMm": 100, "depthMm": 100, "doorWidthMm": 100, "doorHeightMm": 100 },
+    "items": [{ "id": "a", "widthMm": 100, "heightMm": 100, "depthMm": 100 }],
+    "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": -1, "rotation": 0 }], "expectedIssueCodes": ["OutsideInterior"]
+  },
+  {
+    "name": "right bound exceeded",
+    "space": { "widthMm": 100, "heightMm": 100, "depthMm": 100, "doorWidthMm": 100, "doorHeightMm": 100 },
+    "items": [{ "id": "a", "widthMm": 100, "heightMm": 100, "depthMm": 100 }],
+    "placements": [{ "instanceId": "a", "x": 1, "y": 0, "z": 0, "rotation": 0 }], "expectedIssueCodes": ["OutsideInterior"]
+  },
+  {
+    "name": "ceiling bound exceeded",
+    "space": { "widthMm": 100, "heightMm": 100, "depthMm": 100, "doorWidthMm": 100, "doorHeightMm": 100 },
+    "items": [{ "id": "a", "widthMm": 100, "heightMm": 100, "depthMm": 100 }],
+    "placements": [{ "instanceId": "a", "x": 0, "y": 1, "z": 0, "rotation": 0 }], "expectedIssueCodes": ["OutsideInterior", "Unsupported"]
+  },
+  {
+    "name": "door face bound exceeded",
+    "space": { "widthMm": 100, "heightMm": 100, "depthMm": 100, "doorWidthMm": 100, "doorHeightMm": 100 },
+    "items": [{ "id": "a", "widthMm": 100, "heightMm": 100, "depthMm": 100 }],
+    "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 1, "rotation": 0 }], "expectedIssueCodes": ["OutsideInterior"]
+  },
+  {
+    "name": "door narrower than item",
+    "space": { "widthMm": 500, "heightMm": 500, "depthMm": 500, "doorWidthMm": 99, "doorHeightMm": 500 },
+    "items": [{ "id": "a", "widthMm": 100, "heightMm": 100, "depthMm": 100 }],
+    "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 0, "rotation": 0 }], "expectedIssueCodes": ["ExceedsDoor"]
+  },
+  {
+    "name": "rotation zero", "space": { "widthMm": 1000, "heightMm": 1000, "depthMm": 1000, "doorWidthMm": 1000, "doorHeightMm": 1000 },
+    "items": [{ "id": "a", "widthMm": 100, "heightMm": 200, "depthMm": 300 }], "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 0, "rotation": 0 }], "expectedIssueCodes": []
+  },
+  {
+    "name": "rotation one", "space": { "widthMm": 1000, "heightMm": 1000, "depthMm": 1000, "doorWidthMm": 1000, "doorHeightMm": 1000 },
+    "items": [{ "id": "a", "widthMm": 100, "heightMm": 200, "depthMm": 300 }], "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 0, "rotation": 1 }], "expectedIssueCodes": []
+  },
+  {
+    "name": "rotation two", "space": { "widthMm": 1000, "heightMm": 1000, "depthMm": 1000, "doorWidthMm": 1000, "doorHeightMm": 1000 },
+    "items": [{ "id": "a", "widthMm": 100, "heightMm": 200, "depthMm": 300 }], "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 0, "rotation": 2 }], "expectedIssueCodes": []
+  },
+  {
+    "name": "rotation three", "space": { "widthMm": 1000, "heightMm": 1000, "depthMm": 1000, "doorWidthMm": 1000, "doorHeightMm": 1000 },
+    "items": [{ "id": "a", "widthMm": 100, "heightMm": 200, "depthMm": 300 }], "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 0, "rotation": 3 }], "expectedIssueCodes": []
+  },
+  {
+    "name": "rotation four", "space": { "widthMm": 1000, "heightMm": 1000, "depthMm": 1000, "doorWidthMm": 1000, "doorHeightMm": 1000 },
+    "items": [{ "id": "a", "widthMm": 100, "heightMm": 200, "depthMm": 300 }], "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 0, "rotation": 4 }], "expectedIssueCodes": []
+  },
+  {
+    "name": "rotation five", "space": { "widthMm": 1000, "heightMm": 1000, "depthMm": 1000, "doorWidthMm": 1000, "doorHeightMm": 1000 },
+    "items": [{ "id": "a", "widthMm": 100, "heightMm": 200, "depthMm": 300 }], "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 0, "rotation": 5 }], "expectedIssueCodes": []
+  },
+  {
+    "name": "upright rotation two", "space": { "widthMm": 1000, "heightMm": 1000, "depthMm": 1000, "doorWidthMm": 1000, "doorHeightMm": 1000 },
+    "items": [{ "id": "a", "widthMm": 100, "heightMm": 200, "depthMm": 300, "mustStayUpright": true }], "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 0, "rotation": 2 }], "expectedIssueCodes": ["UprightViolated"]
+  },
+  {
+    "name": "upright rotation three", "space": { "widthMm": 1000, "heightMm": 1000, "depthMm": 1000, "doorWidthMm": 1000, "doorHeightMm": 1000 },
+    "items": [{ "id": "a", "widthMm": 100, "heightMm": 200, "depthMm": 300, "mustStayUpright": true }], "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 0, "rotation": 3 }], "expectedIssueCodes": ["UprightViolated"]
+  },
+  {
+    "name": "upright rotation four", "space": { "widthMm": 1000, "heightMm": 1000, "depthMm": 1000, "doorWidthMm": 1000, "doorHeightMm": 1000 },
+    "items": [{ "id": "a", "widthMm": 100, "heightMm": 200, "depthMm": 300, "mustStayUpright": true }], "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 0, "rotation": 4 }], "expectedIssueCodes": ["UprightViolated"]
+  },
+  {
+    "name": "upright rotation five", "space": { "widthMm": 1000, "heightMm": 1000, "depthMm": 1000, "doorWidthMm": 1000, "doorHeightMm": 1000 },
+    "items": [{ "id": "a", "widthMm": 100, "heightMm": 200, "depthMm": 300, "mustStayUpright": true }], "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 0, "rotation": 5 }], "expectedIssueCodes": ["UprightViolated"]
+  },
+  {
+    "name": "upright rotation one valid", "space": { "widthMm": 1000, "heightMm": 1000, "depthMm": 1000, "doorWidthMm": 1000, "doorHeightMm": 1000 },
+    "items": [{ "id": "a", "widthMm": 100, "heightMm": 200, "depthMm": 300, "mustStayUpright": true }], "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 0, "rotation": 1 }], "expectedIssueCodes": []
+  },
+  {
+    "name": "full support", "space": { "widthMm": 1000, "heightMm": 1000, "depthMm": 1000, "doorWidthMm": 1000, "doorHeightMm": 1000 },
+    "items": [{ "id": "a", "widthMm": 100, "heightMm": 100, "depthMm": 100 }, { "id": "b", "widthMm": 100, "heightMm": 100, "depthMm": 100 }],
+    "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 0, "rotation": 0 }, { "instanceId": "b", "x": 0, "y": 100, "z": 0, "rotation": 0 }], "expectedIssueCodes": []
+  },
+  {
+    "name": "exactly seventy percent support", "space": { "widthMm": 1000, "heightMm": 1000, "depthMm": 1000, "doorWidthMm": 1000, "doorHeightMm": 1000 },
+    "items": [{ "id": "a", "widthMm": 70, "heightMm": 100, "depthMm": 100 }, { "id": "b", "widthMm": 100, "heightMm": 100, "depthMm": 100 }],
+    "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 0, "rotation": 0 }, { "instanceId": "b", "x": 0, "y": 100, "z": 0, "rotation": 0 }], "expectedIssueCodes": []
+  },
+  {
+    "name": "sixty nine percent support", "space": { "widthMm": 1000, "heightMm": 1000, "depthMm": 1000, "doorWidthMm": 1000, "doorHeightMm": 1000 },
+    "items": [{ "id": "a", "widthMm": 69, "heightMm": 100, "depthMm": 100 }, { "id": "b", "widthMm": 100, "heightMm": 100, "depthMm": 100 }],
+    "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 0, "rotation": 0 }, { "instanceId": "b", "x": 0, "y": 100, "z": 0, "rotation": 0 }], "expectedIssueCodes": ["Unsupported"]
+  },
+  {
+    "name": "split seventy percent support", "space": { "widthMm": 1000, "heightMm": 1000, "depthMm": 1000, "doorWidthMm": 1000, "doorHeightMm": 1000 },
+    "items": [{ "id": "a", "widthMm": 35, "heightMm": 100, "depthMm": 100 }, { "id": "b", "widthMm": 35, "heightMm": 100, "depthMm": 100 }, { "id": "c", "widthMm": 100, "heightMm": 100, "depthMm": 100 }],
+    "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 0, "rotation": 0 }, { "instanceId": "b", "x": 35, "y": 0, "z": 0, "rotation": 0 }, { "instanceId": "c", "x": 0, "y": 100, "z": 0, "rotation": 0 }], "expectedIssueCodes": []
+  },
+  {
+    "name": "floating item", "space": { "widthMm": 1000, "heightMm": 1000, "depthMm": 1000, "doorWidthMm": 1000, "doorHeightMm": 1000 },
+    "items": [{ "id": "a", "widthMm": 100, "heightMm": 100, "depthMm": 100 }], "placements": [{ "instanceId": "a", "x": 0, "y": 100, "z": 0, "rotation": 0 }], "expectedIssueCodes": ["Unsupported"]
+  },
+  {
+    "name": "non stackable support", "space": { "widthMm": 1000, "heightMm": 1000, "depthMm": 1000, "doorWidthMm": 1000, "doorHeightMm": 1000 },
+    "items": [{ "id": "a", "label": "Table", "widthMm": 100, "heightMm": 100, "depthMm": 100, "canHaveItemsOnTop": false }, { "id": "b", "widthMm": 100, "heightMm": 100, "depthMm": 100 }],
+    "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 0, "rotation": 0 }, { "instanceId": "b", "x": 0, "y": 100, "z": 0, "rotation": 0 }], "expectedIssueCodes": ["RestsOnNonStackable", "Unsupported"]
+  },
+  {
+    "name": "fragile support", "space": { "widthMm": 1000, "heightMm": 1000, "depthMm": 1000, "doorWidthMm": 1000, "doorHeightMm": 1000 },
+    "items": [{ "id": "a", "label": "Glass", "widthMm": 100, "heightMm": 100, "depthMm": 100, "fragile": true }, { "id": "b", "widthMm": 100, "heightMm": 100, "depthMm": 100 }],
+    "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 0, "rotation": 0 }, { "instanceId": "b", "x": 0, "y": 100, "z": 0, "rotation": 0 }], "expectedIssueCodes": ["RestsOnNonStackable", "Unsupported"]
+  },
+  {
+    "name": "three high load exceeded", "space": { "widthMm": 1000, "heightMm": 1000, "depthMm": 1000, "doorWidthMm": 1000, "doorHeightMm": 1000 },
+    "items": [{ "id": "a", "widthMm": 100, "heightMm": 100, "depthMm": 100, "weightG": 10, "maxSupportedLoadG": 149 }, { "id": "b", "widthMm": 100, "heightMm": 100, "depthMm": 100, "weightG": 50 }, { "id": "c", "widthMm": 100, "heightMm": 100, "depthMm": 100, "weightG": 100 }],
+    "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 0, "rotation": 0 }, { "instanceId": "b", "x": 0, "y": 100, "z": 0, "rotation": 0 }, { "instanceId": "c", "x": 0, "y": 200, "z": 0, "rotation": 0 }], "expectedIssueCodes": ["SupportedLoadExceeded"]
+  },
+  {
+    "name": "three high load equal", "space": { "widthMm": 1000, "heightMm": 1000, "depthMm": 1000, "doorWidthMm": 1000, "doorHeightMm": 1000 },
+    "items": [{ "id": "a", "widthMm": 100, "heightMm": 100, "depthMm": 100, "weightG": 10, "maxSupportedLoadG": 150 }, { "id": "b", "widthMm": 100, "heightMm": 100, "depthMm": 100, "weightG": 50 }, { "id": "c", "widthMm": 100, "heightMm": 100, "depthMm": 100, "weightG": 100 }],
+    "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 0, "rotation": 0 }, { "instanceId": "b", "x": 0, "y": 100, "z": 0, "rotation": 0 }, { "instanceId": "c", "x": 0, "y": 200, "z": 0, "rotation": 0 }], "expectedIssueCodes": []
+  },
+  {
+    "name": "pyramid attributes load to both", "space": { "widthMm": 1000, "heightMm": 1000, "depthMm": 1000, "doorWidthMm": 1000, "doorHeightMm": 1000 },
+    "items": [{ "id": "a", "widthMm": 50, "heightMm": 100, "depthMm": 100, "maxSupportedLoadG": 100 }, { "id": "b", "widthMm": 50, "heightMm": 100, "depthMm": 100, "maxSupportedLoadG": 100 }, { "id": "c", "widthMm": 100, "heightMm": 100, "depthMm": 100, "weightG": 100 }],
+    "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 0, "rotation": 0 }, { "instanceId": "b", "x": 50, "y": 0, "z": 0, "rotation": 0 }, { "instanceId": "c", "x": 0, "y": 100, "z": 0, "rotation": 0 }], "expectedIssueCodes": []
+  },
+  {
+    "name": "payload equal", "space": { "widthMm": 1000, "heightMm": 1000, "depthMm": 1000, "doorWidthMm": 1000, "doorHeightMm": 1000, "maxPayloadG": 100 },
+    "items": [{ "id": "a", "widthMm": 100, "heightMm": 100, "depthMm": 100, "weightG": 50 }, { "id": "b", "widthMm": 100, "heightMm": 100, "depthMm": 100, "weightG": 50 }],
+    "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 0, "rotation": 0 }, { "instanceId": "b", "x": 100, "y": 0, "z": 0, "rotation": 0 }], "expectedIssueCodes": []
+  },
+  {
+    "name": "payload exceeded by one", "space": { "widthMm": 1000, "heightMm": 1000, "depthMm": 1000, "doorWidthMm": 1000, "doorHeightMm": 1000, "maxPayloadG": 100 },
+    "items": [{ "id": "a", "widthMm": 100, "heightMm": 100, "depthMm": 100, "weightG": 50 }, { "id": "b", "widthMm": 100, "heightMm": 100, "depthMm": 100, "weightG": 51 }],
+    "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 0, "rotation": 0 }, { "instanceId": "b", "x": 100, "y": 0, "z": 0, "rotation": 0 }], "expectedIssueCodes": ["PayloadExceeded"]
+  },
+  {
+    "name": "unknown instance", "space": { "widthMm": 1000, "heightMm": 1000, "depthMm": 1000, "doorWidthMm": 1000, "doorHeightMm": 1000 },
+    "items": [], "placements": [{ "instanceId": "missing", "x": 0, "y": 0, "z": 0, "rotation": 0 }], "expectedIssueCodes": ["UnknownInstance"]
+  },
+  {
+    "name": "duplicate instance", "space": { "widthMm": 1000, "heightMm": 1000, "depthMm": 1000, "doorWidthMm": 1000, "doorHeightMm": 1000 },
+    "items": [{ "id": "a", "widthMm": 100, "heightMm": 100, "depthMm": 100 }],
+    "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 0, "rotation": 0 }, { "instanceId": "a", "x": 200, "y": 0, "z": 0, "rotation": 0 }], "expectedIssueCodes": ["DuplicateInstance"]
+  },
+  {
+    "name": "invalid rotation six", "space": { "widthMm": 1000, "heightMm": 1000, "depthMm": 1000, "doorWidthMm": 1000, "doorHeightMm": 1000 },
+    "items": [{ "id": "a", "widthMm": 100, "heightMm": 200, "depthMm": 300 }], "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 0, "rotation": 6 }], "expectedIssueCodes": ["InvalidRotation"]
+  },
+  {
+    "name": "cube placement", "space": { "widthMm": 1000, "heightMm": 1000, "depthMm": 1000, "doorWidthMm": 1000, "doorHeightMm": 1000 },
+    "items": [{ "id": "a", "widthMm": 100, "heightMm": 100, "depthMm": 100 }], "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 0, "rotation": 5 }], "expectedIssueCodes": []
+  },
+  {
+    "name": "two by two loading order with stack", "space": { "widthMm": 200, "heightMm": 200, "depthMm": 200, "doorWidthMm": 200, "doorHeightMm": 200 },
+    "items": [{ "id": "a", "widthMm": 100, "heightMm": 100, "depthMm": 100 }, { "id": "b", "widthMm": 100, "heightMm": 100, "depthMm": 100 }, { "id": "c", "widthMm": 100, "heightMm": 100, "depthMm": 100 }, { "id": "d", "widthMm": 100, "heightMm": 100, "depthMm": 100 }, { "id": "e", "widthMm": 100, "heightMm": 100, "depthMm": 100 }],
+    "placements": [{ "instanceId": "a", "x": 0, "y": 0, "z": 0, "rotation": 0 }, { "instanceId": "b", "x": 0, "y": 0, "z": 100, "rotation": 0 }, { "instanceId": "c", "x": 100, "y": 0, "z": 0, "rotation": 0 }, { "instanceId": "d", "x": 100, "y": 0, "z": 100, "rotation": 0 }, { "instanceId": "e", "x": 0, "y": 100, "z": 0, "rotation": 0 }],
+    "expectedIssueCodes": [], "expectedOrder": ["a", "c", "e", "b", "d"]
+  },
+  {
+    "name": "one hundred instance grid", "generator": "grid100",
+    "space": { "widthMm": 1000, "heightMm": 100, "depthMm": 1000, "doorWidthMm": 100, "doorHeightMm": 100 },
+    "items": [], "placements": [], "expectedIssueCodes": []
+  }
+]

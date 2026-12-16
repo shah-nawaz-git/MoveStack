@@ -1,0 +1,90 @@
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "3"
+
+services:
+  db:
+    image: postgres:18.6-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-movestack}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-local-dev-only}
+      POSTGRES_DB: ${POSTGRES_DB:-movestack}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - movestack-pgdata:/var/lib/postgresql
+    networks:
+      - backend
+    logging: *default-logging
+
+  migrate:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    command: ["--migrate"]
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
+      ConnectionStrings__Default: Host=db;Port=5432;Database=${POSTGRES_DB:-movestack};Username=${POSTGRES_USER:-movestack};Password=${POSTGRES_PASSWORD:-change-me-local-dev-only}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+    networks:
+      - backend
+    logging: *default-logging
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__Default: Host=db;Port=5432;Database=${POSTGRES_DB:-movestack};Username=${POSTGRES_USER:-movestack};Password=${POSTGRES_PASSWORD:-change-me-local-dev-only}
+      MoveStack__SeedDemo: ${MoveStack__SeedDemo:-true}
+      MoveStack__TrustForwardedHeaders: "true"
+      # The bundled stack is served over plain HTTP on localhost (a browser secure context); put TLS in
+      # front of nginx and switch this to Always for any other host name.
+      MoveStack__SecureCookies: ${MoveStack__SecureCookies:-SameAsRequest}
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://localhost:8080/health/ready"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks:
+      - backend
+      - frontend
+    logging: *default-logging
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    ports:
+      - "${WEB_PORT:-8080}:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - backend
+      - frontend
+    logging: *default-logging
+
+volumes:
+  movestack-pgdata:
+
+networks:
+  backend:
+    internal: true
+  frontend:
